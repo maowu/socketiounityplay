@@ -2,8 +2,11 @@ var express = require('express'),
     app = express(),
     assets = require('./assets'),
     server = require('http').createServer(app),
-    port = process.env.PORT || 3000,
-    io = require("socket.io")(server);
+    port = process.env.PORT || 5000,
+    io = require("socket.io")(server, {
+      allowEIO3: true,
+      cors: { origin: "*" }
+    });
 var gameSocket = null;
 
 var clients = []; // Store Client list
@@ -17,8 +20,8 @@ app.get("/", (request, response) => {
 });
 
 //socket.io server
-server.listen(5000, function(){
-	console.log('listening on *:5000  \n --- server is running ...');
+server.listen(port, function(){
+	console.log('listening on *:' + port + '  \n --- server is running ...');
 });
 
 gameSocket = io.on("connection", function(socket) {
